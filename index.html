@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GST 111 Quiz — Use of English</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #161a22;
+    --card: #1e2330;
+    --border: #2a3040;
+    --accent: #00e5a0;
+    --accent2: #5b8def;
+    --warn: #ff6b6b;
+    --gold: #ffd166;
+    --text: #e8eaf0;
+    --muted: #7a8499;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 16px 60px;
+  }
+
+  /* ---- HEADER ---- */
+  header {
+    width: 100%;
+    max-width: 680px;
+    padding: 32px 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .logo-chip {
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    color: #000;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 4px 12px;
+    border-radius: 50px;
+    text-transform: uppercase;
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    font-weight: 800;
+    text-align: center;
+    background: linear-gradient(135deg, #fff 40%, var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+  }
+  .subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* ---- SCREEN WRAPPER ---- */
+  .screen {
+    width: 100%;
+    max-width: 680px;
+    display: none;
+    animation: fadeUp .35s ease;
+  }
+  .screen.active { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---- SETUP SCREEN ---- */
+  .setup-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    margin-top: 24px;
+  }
+  .setup-card h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+    color: var(--accent);
+  }
+  .option-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .opt-btn {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 6px;
+    cursor: pointer;
+    text-align: center;
+    transition: all .2s;
+  }
+  .opt-btn:hover { border-color: var(--accent2); color: var(--accent2); }
+  .opt-btn.selected {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #000;
+    font-weight: 700;
+  }
+
+  .topic-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .topic-btn {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 8px 10px;
+    cursor: pointer;
+    text-align: left;
+    transition: all .2s;
+  }
+  .topic-btn:hover { border-color: var(--accent2); color: var(--text); }
+  .topic-btn.selected {
+    border-color: var(--accent2);
+    color: var(--accent2);
+    background: rgba(91,141,239,.08);
+  }
+  .start-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    border: none;
+    border-radius: 12px;
+    color: #000;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    padding: 14px;
+    cursor: pointer;
+    letter-spacing: .5px;
+    transition: opacity .2s, transform .1s;
+    margin-top: 8px;
+  }
+  .start-btn:hover { opacity: .9; transform: scale(1.01); }
+
+  /* ---- QUIZ SCREEN ---- */
+  .quiz-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20px;
+    margin-bottom: 12px;
+    gap: 10px;
+  }
+  .q-counter {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+  .timer-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold);
+    min-width: 60px;
+    text-align: center;
+    transition: color .3s;
+  }
+  .timer-box.warn { color: var(--warn); animation: pulse .6s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
+
+  .progress-bar {
+    width: 100%;
+    height: 4px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    border-radius: 4px;
+    transition: width .4s ease;
+  }
+
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    margin-bottom: 14px;
+  }
+  .q-number {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent2);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .q-text {
+    font-size: 15px;
+    line-height: 1.65;
+    font-weight: 400;
+    color: var(--text);
+  }
+
+  .choices {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 20px;
+  }
+  .choice-btn {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    padding: 12px 16px;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    transition: all .15s;
+    line-height: 1.5;
+  }
+  .choice-btn:hover:not(:disabled) { border-color: var(--accent2); background: rgba(91,141,239,.08); }
+  .choice-btn .letter {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    min-width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    transition: all .15s;
+    margin-top: 1px;
+  }
+  .choice-btn.correct {
+    background: rgba(0,229,160,.12);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .choice-btn.correct .letter { background: var(--accent); color: #000; }
+  .choice-btn.wrong {
+    background: rgba(255,107,107,.1);
+    border-color: var(--warn);
+    color: var(--warn);
+  }
+  .choice-btn.wrong .letter { background: var(--warn); color: #fff; }
+  .choice-btn:disabled { cursor: default; }
+
+  .feedback-bar {
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 14px;
+    display: none;
+    line-height: 1.5;
+  }
+  .feedback-bar.correct-fb { background: rgba(0,229,160,.12); border: 1px solid var(--accent); color: var(--accent); }
+  .feedback-bar.wrong-fb { background: rgba(255,107,107,.1); border: 1px solid var(--warn); color: #ff9999; }
+  .feedback-bar.show { display: block; }
+
+  .nav-row {
+    display: flex;
+    gap: 10px;
+  }
+  .nav-btn {
+    flex: 1;
+    border: none;
+    border-radius: 11px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 13px;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .nav-btn.skip {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .nav-btn.skip:hover { color: var(--text); }
+  .nav-btn.next {
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    color: #000;
+  }
+  .nav-btn.next:hover { opacity: .9; }
+  .nav-btn:disabled { opacity: .4; cursor: default; }
+
+  /* ---- RESULT SCREEN ---- */
+  .result-hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px 24px;
+    text-align: center;
+    margin-top: 24px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .result-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(0,229,160,.08), transparent 70%);
+    pointer-events: none;
+  }
+  .score-ring {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 20px;
+    position: relative;
+  }
+  .score-ring svg { transform: rotate(-90deg); }
+  .score-ring circle { fill: none; stroke-width: 8; }
+  .ring-bg { stroke: var(--border); }
+  .ring-fill { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1); }
+  .score-number {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .result-grade {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .result-sub { font-size: 13px; color: var(--muted); }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+  }
+  .stat-label { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .correct-num { color: var(--accent); }
+  .wrong-num { color: var(--warn); }
+  .skip-num { color: var(--gold); }
+
+  .share-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .share-box h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .wa-text {
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text);
+    white-space: pre-wrap;
+    word-break: break-word;
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+    font-family: monospace;
+  }
+  .copy-btn {
+    width: 100%;
+    background: #25D366;
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: opacity .2s;
+  }
+  .copy-btn:hover { opacity: .9; }
+
+  .result-actions {
+    display: flex;
+    gap: 10px;
+  }
+  .action-btn {
+    flex: 1;
+    border-radius: 11px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 13px;
+    cursor: pointer;
+    border: none;
+    transition: all .2s;
+  }
+  .action-btn.retry {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .action-btn.new-quiz {
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    color: #000;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-chip">GST 111</div>
+  <h1>Use of English Quiz</h1>
+  <h3 col>Created by<i> off</i></h3>
+  <p class="subtitle">500 Questions · Multiple Choice · Track Your Score</p>
+</header>
+
+<!-- SETUP SCREEN -->
+<div class="screen active" id="setupScreen">
+  <div class="setup-card">
+    <h2>⚙️ Quiz Settings</h2>
+
+    <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">Number of questions</p>
+    <div class="option-grid" id="countGrid">
+      <button class="opt-btn" data-val="10">10</button>
+      <button class="opt-btn selected" data-val="20">20</button>
+      <button class="opt-btn" data-val="30">30</button>
+      <button class="opt-btn" data-val="50">50</button>
+      <button class="opt-btn" data-val="500">All 500</button>
+    </div>
+
+    <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">Time per question</p>
+    <div class="option-grid" id="timeGrid">
+      <button class="opt-btn" data-val="0">No Limit</button>
+      <button class="opt-btn selected" data-val="30">30s</button>
+      <button class="opt-btn" data-val="60">60s</button>
+      <button class="opt-btn" data-val="90">90s</button>
+    </div>
+
+    <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">Topic filter <span style="color:var(--muted);font-size:11px;">(select one or more)</span></p>
+    <div class="topic-grid" id="topicGrid">
+      <button class="topic-btn selected" data-val="all">🎯 All Topics</button>
+      <button class="topic-btn" data-val="0-60">📖 Course Intro (Q1–60)</button>
+      <button class="topic-btn" data-val="61-120">👂 Listening Skills (Q61–120)</button>
+      <button class="topic-btn" data-val="121-200">🔊 Phonology (Q121–200)</button>
+      <button class="topic-btn" data-val="201-280">💬 Stress & Intonation (Q201–280)</button>
+      <button class="topic-btn" data-val="281-350">📚 Reading Skills (Q281–350)</button>
+      <button class="topic-btn" data-val="351-420">📘 Vocab & Morphology (Q351–420)</button>
+      <button class="topic-btn" data-val="421-500">🔤 Syntax & Grammar (Q421–500)</button>
+    </div>
+
+    <button class="start-btn" onclick="startQuiz()">Start Quiz →</button>
+  </div>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div class="screen" id="quizScreen">
+  <div class="quiz-meta">
+    <span class="q-counter" id="qCounter">QUESTION 1 / 20</span>
+    <div class="timer-box" id="timerBox">—</div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div class="q-card">
+    <div class="q-number" id="qNum">Q1</div>
+    <div class="q-text" id="qText"></div>
+  </div>
+
+  <div class="choices" id="choices"></div>
+
+  <div class="feedback-bar" id="feedbackBar"></div>
+
+  <div class="nav-row">
+    <button class="nav-btn skip" id="skipBtn" onclick="skipQuestion()">Skip</button>
+    <button class="nav-btn next" id="nextBtn" onclick="nextQuestion()" disabled>Next →</button>
+  </div>
+</div>
+
+<!-- RESULT SCREEN -->
+<div class="screen" id="resultScreen">
+  <div class="result-hero">
+    <div class="score-ring">
+      <svg viewBox="0 0 120 120" width="120" height="120">
+        <circle class="ring-bg" cx="60" cy="60" r="52"/>
+        <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="52"
+          stroke-dasharray="326.7"
+          stroke-dashoffset="326.7"/>
+      </svg>
+      <div class="score-number" id="scoreNum">0%</div>
+    </div>
+    <div class="result-grade" id="gradeText"></div>
+    <div class="result-sub" id="gradeSub"></div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-num correct-num" id="rCorrect">0</div><div class="stat-label">Correct</div></div>
+    <div class="stat-card"><div class="stat-num wrong-num" id="rWrong">0</div><div class="stat-label">Wrong</div></div>
+    <div class="stat-card"><div class="stat-num skip-num" id="rSkip">0</div><div class="stat-label">Skipped</div></div>
+  </div>
+
+  <div class="share-box">
+    <h3>📲 Share on WhatsApp</h3>
+    <div class="wa-text" id="waText"></div>
+    <button class="copy-btn" onclick="copyWA()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      Copy & Share on WhatsApp
+    </button>
+  </div>
+
+  <div class="result-actions">
+    <button class="action-btn retry" onclick="retryQuiz()">🔁 Retry</button>
+    <button class="action-btn new-quiz" onclick="newQuiz()">New Quiz →</button>
+  </div>
+</div>
+
+<script>
+// ==============================
+// FULL QUESTION BANK (500 Qs)
+// ==============================
+const BANK = [
+{"q":"According to the introductory unit, the Use of English course is primarily designed to enhance the communicative competence of students in which context?","opts":["Religious settings","Academic and social situations","Only political gatherings","Informal family settings"],"ans":1},
+{"q":"Which of the following is NOT a common name for the 'Use of English' course in Nigerian institutions?","opts":["Communicative Skills in English","General Studies in English","Special English","Advanced Creative Writing"],"ans":3},
+{"q":"The component of the course that addresses the shortfall in the mastery of the English Language from secondary education is called:","opts":["Developmental English","Vocational English","Remedial English","Professional English"],"ans":2},
+{"q":"Which component of the Use of English programme is described as optional and may be offered in specialized institutions?","opts":["Remedial English","Vocational English","Developmental English","Basic Communication Skills"],"ans":1},
+{"q":"Vocational English (VE) is often offered in:","opts":["Specialized vocational institutions","All secondary schools","Every university department","Only private primary schools"],"ans":0},
+{"q":"The Use of English programme in Nigerian tertiary institutions is anchored on three major principles. Which is NOT one of them?","opts":["English as a Second Language (ESL)","English for Specific Purposes (ESP)","Communicative Language Teaching (CLT)","English as a First Language (EFL)"],"ans":3},
+{"q":"How does an English as a Second Language (ESL) learner differ from an English as a Mother Tongue (EMT) learner?","opts":["The ESL learner has higher intuitive knowledge","The ESL learner shares the language with their mother tongue","The ESL learner uses English to function officially in their nation","The EMT learner has more difficulty acquiring the language"],"ans":2},
+{"q":"According to the source, who has the most 'formidable' learning conditions?","opts":["EMT learners","ESL learners","EFL learners","Native speakers"],"ans":2},
+{"q":"English for Academic Purposes (EAP) is a sub-conception of:","opts":["Communicative Language Teaching (CLT)","English for Specific Purposes (ESP)","English as a Mother Tongue (EMT)","Vocational English (VE)"],"ans":1},
+{"q":"Which sub-branch of ESP focuses on learning English skills for specific occupations?","opts":["English for Academic Purposes (EAP)","English for Occupational Purposes (EOP)","English as a Mother Tongue (EMT)","English as a Second Language (ESL)"],"ans":1},
+{"q":"According to the University of Newcastle brochure, being able to 'write essays, dissertations and theses' falls under:","opts":["Social communication","Vocational English","English for Academic Purposes","Remedial grammar"],"ans":2},
+{"q":"The principle of Communicative Language Teaching (CLT) shifts attention from the language system as an end to:","opts":["Form and teacher-centered pedagogy","Function and the learner's application","The learner to the administrative system","Grammar rules and rote memorization"],"ans":1},
+{"q":"In CLT, the success of a Use of English course is measured by:","opts":["Accurate pronunciation for its own sake","Ability to participate actively in communicative activities","Rote memorisation of grammar rules","Explicit knowledge of linguistic rules"],"ans":1},
+{"q":"The 'Needs Analysis' research mentioned in the text was conducted at which institution?","opts":["University of Ibadan","Obafemi Awolowo University","University of Lagos","University of Newcastle"],"ans":1},
+{"q":"Between which years was the modest sample research conducted at OAU?","opts":["1995 and 2000","2010 and 2011","2005 and 2008","2011 and 2015"],"ans":1},
+{"q":"What was a major suggestion for improvement from the OAU student questionnaires?","opts":["Remove the course entirely","Increase time allocation and provision of materials","Make the course non-credit earning","Reduce the number of exercises"],"ans":1},
+{"q":"Lecturers at OAU identified that English is a requirement for education in Nigeria and also:","opts":["A dead language","A medium of communication in Nigeria","An optional elective for non-arts students","Only for the Faculty of Arts"],"ans":1},
+{"q":"Which Communication activity was NOT listed as required by students according to the lecturers' responses?","opts":["Writing proposals and reports","Taking lecture notes","Creative fiction writing for movies","Delivery of parts in plays"],"ans":2},
+{"q":"Question 6 of the lecturer questionnaire showed that how many heads of department were 'Highly interested' in making an input to the programme?","opts":["0","1","9","10"],"ans":2},
+{"q":"One suggestion from lecturers to improve the programme was to ensure:","opts":["The course is not credit-earning","Prompt release of results","Fewer exercises to reduce workload","Less focus on pedagogy and more on literature"],"ans":1},
+{"q":"The textbook is described as an improvement over previous ones because it is based on:","opts":["Sound philosophy and contemporary scholarly input","Historical documents from 1975","EMT paradigms exclusively","Purely grammar-based drills"],"ans":0},
+{"q":"The objectives of the developmental aspect of the programme include:","opts":["Only leisure reading","Taking notes from lectures and outlining texts","Avoiding analytical thinking","Ignoring literary texts"],"ans":1},
+{"q":"'The systems approach' in educational technology perceives learning as:","opts":["An isolated activity between teacher and book","An organized combination of people, materials, and facilities","A teacher-only process","A focus purely on hardware and computers"],"ans":1},
+{"q":"A major constraint mentioned regarding the Use of English programme at OAU is:","opts":["Excessive funding","Finance, allocation of time and space","Lack of students interested in the course","Excessive power supply in the labs"],"ans":1},
+{"q":"According to the text, a major constraint in the full employment of ICT in learning is:","opts":["The students' refusal to use computers","Lack of constant power supply","The ease of utilizing electronic equipment","Too many language laboratories"],"ans":1},
+{"q":"For a tutor in the programme, what is the minimum qualification suggested?","opts":["B.A. English","M.A. degree in English","PhD in Linguistics","Grade II Certificate"],"ans":1},
+{"q":"The paradigm adopted for the text is:","opts":["Native speaker paradigm","Non-native speaker paradigm","British English exclusively","American English exclusively"],"ans":1},
+{"q":"The methodology of the course is based on:","opts":["Rote learning","The principle of CLT","Teacher-centred lectures only","Silent reading without interaction"],"ans":1},
+{"q":"Formative evaluation takes place through:","opts":["Terminal examinations","Assessment of students through various assignments and exercises","Computing final grades only","Standardized national tests"],"ans":1},
+{"q":"Summative evaluation takes place at:","opts":["The beginning of the semester","The end of the course","Every week via quiz","During the needs analysis phase"],"ans":1},
+{"q":"A student learning English specifically to perform the duties of a 'flight attendant' is focusing on:","opts":["English for Academic Purposes (EAP)","English for Occupational Purposes (EOP)","English as a Mother Tongue (EMT)","English as a Foreign Language (EFL)"],"ans":1},
+{"q":"The 'mediating skills' mentioned in the implication of ESL include:","opts":["Listening and speaking","Grammar, vocabulary, literature and media technology","Reading and writing","Only phonology and lexis"],"ans":1},
+{"q":"Which component aims to 'remedy the inadequacies of students arising from the shortfall in the mastery of English'?","opts":["Remedial English (RE)","Developmental English (DE)","Vocational English (VE)","English for Specific Purposes (ESP)"],"ans":0},
+{"q":"Which component aims to 'develop the communicative skills of learners to enable them to learn and perform effectively in their different courses'?","opts":["Remedial English (RE)","Developmental English (DE)","Vocational English (VE)","Communicative Language Teaching (CLT)"],"ans":1},
+{"q":"The learning of 'advanced study skills' runs parallel to:","opts":["Vocational English","Remediation of basic skills","Needs analysis","Social communication"],"ans":1},
+{"q":"According to the Newcastle brochure, EAP involves more than knowing:","opts":["Academic style","English Grammar and vocabulary","How to write a thesis","How to present project work"],"ans":1},
+{"q":"In CLT, the success of the course is NOT measured in terms of:","opts":["Accurate grammar for its own sake","Ability to participate in activities","Fluency","Appropriateness"],"ans":0},
+{"q":"The questionnaires for the Needs Analysis were administered to lecturers at what point?","opts":["End of the session","Beginning of the session","During exams","After the students graduated"],"ans":1},
+{"q":"How many departments were students selected from for the OAU Needs Analysis?","opts":["One","Two","Six","Different departments across thirteen faculties"],"ans":3},
+{"q":"In the student data, which was a suggested reason for wanting more time allocation?","opts":["To make the course easier","To ensure adequate materials and convenient schedules","To reduce the credit load","To avoid lecturers"],"ans":1},
+{"q":"A student needing English to 'understand lectures delivered at normal speed' is exhibiting a need for:","opts":["English for Occupational Purposes (EOP)","English for Academic Purposes (EAP)","Social English","Remedial English"],"ans":1},
+{"q":"Which is a non-textual material mentioned in the pedagogical implications?","opts":["Textbooks","Newspapers","Stationery and markers for blackboards","Pamphlets"],"ans":2},
+{"q":"The 'human resources' in the Use of English system include:","opts":["Only the learners","Learner, tutor, and other staff (technical/administrative)","Only the Vice-Chancellor","Only the heads of departments"],"ans":1},
+{"q":"A compulsory attendance figure of ______ may be required for students to partake in examinations.","opts":["50%","100%","75%","40%"],"ans":2},
+{"q":"The text emphasizes that features of Nigerian English are especially found in:","opts":["Grammar only","Phonology and lexis","Spelling only","Punctuation only"],"ans":1},
+{"q":"Collaborative teaching in GST 111 may involve:","opts":["Only one teacher for all topics","Specialists in language areas or disciplines addressing learners","Students teaching themselves","No teachers at all"],"ans":1},
+{"q":"The duration of the Use of English course in an ESL environment is expected to be:","opts":["One month","One to two years","Four years","Ten years"],"ans":1},
+{"q":"This specific Use of English textbook covers which components?","opts":["VE and RE","RE and DE","DE and VE","ESP and EOP"],"ans":1},
+{"q":"One of the objectives of the RE aspect is to attend to errors in:","opts":["Physics","Orthographic errors in English","Sports","Culinary arts"],"ans":1},
+{"q":"One of the objectives of the DE aspect is to indicate features of texts from:","opts":["Only one genre","Different registers and genres","Religious texts only","Only newspapers"],"ans":1},
+{"q":"'Needs Analysis' refers to:","opts":["Analyzing financial needs","Collecting information to serve as a basis for curriculum development","Assessing the teacher's salary","Identifying the number of buildings on campus"],"ans":1},
+{"q":"In the OAU research, how many heads of department responded to the questions?","opts":["5","10","100","20"],"ans":1},
+{"q":"According to lecturers, why do students need the Use of English?","opts":["English is a medium of instruction in Nigeria","To avoid taking other courses","To learn French","Because it is a simple subject"],"ans":0},
+{"q":"Which is a 'channel' through which students use English according to the lecturers?","opts":["Telepathy and intuition","Telephone, face-to-face interaction, and the internet","Only through textbooks","Only through radio"],"ans":1},
+{"q":"Which of these is a 'text type' used by students?","opts":["Technical manuals and academic texts","Only comic books","Grocery lists","Only street signs"],"ans":0},
+{"q":"The content and methodology of Use of English are formulated based on:","opts":["The whims of the teacher","Institutional types (e.g., Universities vs. Polytechnics)","The weather","The student's age"],"ans":1},
+{"q":"Why is the EFL learner's demand for English not as wide as the ESL learner's?","opts":["EFL learners are smarter","EFL learners don't need English for official internal affairs","ESL learners have no native culture","EFL learners have better textbooks"],"ans":1},
+{"q":"Communicative Language Teaching represents a shift from:","opts":["Teacher-centred to learner-centred","Function to form","Process to product","Practical to theoretical"],"ans":0},
+{"q":"The component 'RE' stands for:","opts":["Radical English","Remedial English","Required English","Registered English"],"ans":1},
+{"q":"The 'mediating skill' of vocabulary is linked with which learners?","opts":["English as a Mother Tongue (EMT)","English as a Second Language (ESL)","English as a Foreign Language (EFL)","English for Specific Purposes (ESP)"],"ans":1},
+{"q":"Listening is defined as the ability to:","opts":["Make noise while others speak","Capture, receive and understand important parts of information","Ignore the speaker's message","Only hear sounds without processing them"],"ans":1},
+{"q":"What is the main difference between hearing and listening?","opts":["Hearing is a skill, listening is innate","Hearing is innate, listening is a developed and practised skill","There is no difference","Hearing requires more concentration than listening"],"ans":1},
+{"q":"A student listens only to find a moment where the opponent stumbles to launch a pre-planned verbal attack. This student is exhibiting:","opts":["Passive Listening","Active Listening","Competitive or Combative Listening","Reflective Listening"],"ans":2},
+{"q":"In Competitive listening, we listen for:","opts":["Understanding the speaker","Flaws or weak points we can attack","Creative inputs","Proper reaction"],"ans":1},
+{"q":"A student who simply reproduces the lecturer's examples without any creative input is likely a:","opts":["Active listener","Passive or Attentive listener","Competitive listener","Reflective listener"],"ans":1},
+{"q":"Passive listeners:","opts":["Verify the validity of the speaker's claims","Simply take every word without further interrogation or critical evaluation","Attack the speaker's argument","Formulate rebuttals"],"ans":1},
+{"q":"Which is the most useful and important listening skill?","opts":["Passive Listening","Competitive Listening","Active or Reflective Listening","Combative Listening"],"ans":2},
+{"q":"Active listening involves:","opts":["Impatiently waiting for an opening to take the floor","Taking every word without interrogation","Restating or paraphrasing understanding back to the sender for verification","Planning a comeback while the speaker is talking"],"ans":2},
+{"q":"What distinguishes active listening and makes it effective?","opts":["The speed of the speaker","The verification or feedback process","The lack of eye contact","The silence of the listener"],"ans":1},
+{"q":"Which of these is NOT a condition for effective listening?","opts":["Maintain eye contact with the lecturer","Avoid side conversations","Prepare a counter-attack ahead of delivery","Put aside distracting thoughts"],"ans":2},
+{"q":"A student preoccupied with a personal belief that the lecturer's topic is irrelevant is hindered by:","opts":["Environmental factors","Listener Input (Personal beliefs)","Speaker Input (Low volume)","Facial expressions"],"ans":1},
+{"q":"Why should you NOT prepare an attack ahead of delivery?","opts":["It makes you too smart","You will not understand the lecture and will remain close-minded","The speaker will get angry","It saves time"],"ans":1},
+{"q":"Facial expressions are described as:","opts":["Irrelevant to communication","A vital component of any communication","Only for actors","A sign of passive listening"],"ans":1},
+{"q":"Focusing on a teacher's personal story instead of the main points is a failure to:","opts":["Maintain eye contact","Focus on content rather than digressions","Put aside distracting thoughts","Observe tonality shifts"],"ans":1},
+{"q":"Active listening keeps you 'on your toes' by:","opts":["Standing up during class","Asking mental questions like 'How does this fit with what I know?'","Dancing","Running"],"ans":1},
+{"q":"Interrupting a speaker is described as:","opts":["A sign of intelligence","A waste of time that frustrates the speaker and limits understanding","Necessary for competitive listening","Helpful for clarification"],"ans":1},
+{"q":"If a classroom is poorly ventilated so students cannot concentrate, this is a/an:","opts":["Speaker input","Environmental factor","Personal belief","Feedback loop"],"ans":1},
+{"q":"Observing tonality shifts helps the listener to:","opts":["Sleep better","Emphasise a particular statement or identify keywords","Ignore the speaker","Criticise the speaker's voice"],"ans":1},
+{"q":"'Nurturing your ego' by constantly interrupting is a:","opts":["Condition for effective listening","Factor that hinders listening","Sign of active listening","Level of communication"],"ans":1},
+{"q":"Which of these is a 'Speaker Input' that hinders active listening?","opts":["Being preoccupied with other thoughts","Complex words, unnecessary details and absence of focus","Countering speaker's points","Having negative preconceived impressions"],"ans":1},
+{"q":"Which of these is a 'Listener Input' that hinders active listening?","opts":["Complex words used by the speaker","Unnecessary details from the speaker","Being too concerned with the listener rather than the message","Absence of specific focus in the lecture"],"ans":2},
+{"q":"Evaluating a speaker before they are done is a hindrance caused by:","opts":["The speaker","The listener","The environment","The textbook"],"ans":1},
+{"q":"Which listening type involves being more interested in promoting one's own point of view?","opts":["Active","Passive","Competitive","Attentive"],"ans":2},
+{"q":"Hearing is typically:","opts":["Practised","Developed","Innate","Complex"],"ans":2},
+{"q":"Listening reflects a ______ relationship and respect for the speaker.","opts":["Hostile","Cordial","Competitive","Passive"],"ans":1},
+{"q":"When a listener restates the message to the sender, it is called:","opts":["Attacking","Digressing","Verification or feedback","Elision"],"ans":2},
+{"q":"Which factor involves the speaker allowing 'scornful looks or anger' to interfere?","opts":["Listener Input","Environmental Factor","Speaker Input (Body Language)","Level of communication"],"ans":2},
+{"q":"'Deferring judgement' means:","opts":["Judging the speaker immediately","Allowing the speaker to finish before forming a response","Never judging at all","Leaving the room"],"ans":1},
+{"q":"Listening effectively is difficult because:","opts":["People vary in their communication skills and purposes for interacting","All speakers are boring","It requires no effort","It is an innate ability"],"ans":0},
+{"q":"Listening to a lecture is described as a:","opts":["Simple task","Challenging mental task","Passive act","Physical exercise only"],"ans":1},
+{"q":"If a student is 'being so interested in what they will contribute when the speaker is done' that they stop listening, this is a:","opts":["Condition for effective listening","Hindrance (Listener Input)","Type of active listening","Speaker input"],"ans":1},
+{"q":"According to the text, virtually no class time is spent on:","opts":["Playing","Listening techniques","Drawing","Singing"],"ans":1},
+{"q":"The best listening type to strive for is:","opts":["Competitive","Passive","Active","Attentive"],"ans":2},
+{"q":"Which of the following is NOT an importance of listening?","opts":["Obtaining information","Enhancing learning","Promoting one's own point of view only","Affording enjoyment"],"ans":2},
+{"q":"In the exercises, listening is described as a skill that must be:","opts":["Ignored","Developed and practised","Born with","Bought"],"ans":1},
+{"q":"Which level of communication is NOT mentioned in the text?","opts":["Merely hearing the words","Really listening for the message","Telepathic communication","Actively involved in the process"],"ans":2},
+{"q":"'Looking at the speaker directly even though you have to take notes' is part of:","opts":["Eye contact","Competitive listening","Digression","Feedback"],"ans":0},
+{"q":"A listener who is 'impatiently waiting for an opening' is likely:","opts":["Active","Reflective","Competitive","Passive"],"ans":2},
+{"q":"Providing feedback should involve:","opts":["Asking questions to clarify points and giving innovative contributions","Interrupting every sentence","Making fun of the speaker","Staying silent forever"],"ans":0},
+{"q":"'Failing to ask for clarifications when privileged to do so' is a:","opts":["Speaker hindrance","Listener hindrance","Environmental factor","Success factor"],"ans":1},
+{"q":"Passive listening is also called:","opts":["Combative","Reflective","Attentive","Creative"],"ans":2},
+{"q":"Active listening is also called:","opts":["Competitive","Reflective","Passive","Lazy"],"ans":1},
+{"q":"Competitive listening is also called:","opts":["Active","Combative","Attentive","Reflective"],"ans":1},
+{"q":"Which of these is an 'Environmental Factor' hindering listening?","opts":["Low voice volume","Classroom too cold or too hot","Preoccupation with thoughts","Complex words"],"ans":1},
+{"q":"'Thinking of a rebuttal while the speaker is talking' is a characteristic of:","opts":["Active listening","Passive listening","Competitive listening","Eye contact"],"ans":2},
+{"q":"Listening is a skill that must be ______, according to the conclusion of Unit 2.","opts":["Innate","Developed","Ignored","Stifled"],"ans":1},
+{"q":"Which of the following is an importance of listening?","opts":["It reflects a cordial relationship","It makes communication impossible","It is only for obtaining noise","It is a sign of weakness"],"ans":0},
+{"q":"'Taking every word without interrogation' is:","opts":["Active listening","Passive listening","Competitive listening","Critical thinking"],"ans":1},
+{"q":"Active listening requires ______ concentration.","opts":["No","A lot of","Little","Minimum"],"ans":1},
+{"q":"English speech sounds are categorized into two major classes:","opts":["Nouns and Verbs","Vowels and Consonants","Stress and Intonation","Plosives and Nasals"],"ans":1},
+{"q":"There are three major types of vowels in English. They are:","opts":["Short, Long, and Nasals","Short, Long, and Diphthongs","Monophthongs, Triphthongs, and Fricatives","Plosives, Nasals, and Approximants"],"ans":1},
+{"q":"English has how many short vowels?","opts":["Five","Seven","Twelve","Eight"],"ans":1},
+{"q":"The symbol /ə/ is known as:","opts":["The schwa","A plosive","A long vowel","A diphthong"],"ans":0},
+{"q":"The vowel sound in 'fish' /ɪ/ is a:","opts":["Long vowel","Short vowel","Diphthong","Consonant"],"ans":1},
+{"q":"Which word contains the short vowel sound /æ/?","opts":["Father","Cat","Call","Cup"],"ans":1},
+{"q":"The vowel sound in 'pot' is:","opts":["/ʌ/","/ɒ/","/ʊ/","/e/"],"ans":1},
+{"q":"How many long vowels are there in English?","opts":["Five","Seven","Twelve","Eight"],"ans":0},
+{"q":"What symbol indicates that a vowel is long?","opts":["A comma","A colon-like length sign ':'","A slash '/'","A dot '.'"],"ans":1},
+{"q":"The word 'see' contains which vowel sound?","opts":["/ɪ/","/i:/","/e/","/ɜ:/"],"ans":1},
+{"q":"Which word contains the long vowel /ɑ:/?","opts":["Bat","Pass","Put","Pot"],"ans":1},
+{"q":"The word 'bird' contains the vowel sound:","opts":["/ɔ:/","/u:/","/ɜ:/","/ɑ:/"],"ans":2},
+{"q":"A diphthong is made up of how many elements?","opts":["One","Two","Three","Four"],"ans":1},
+{"q":"There are how many clear diphthongs in English?","opts":["Five","Seven","Eight","Twelve"],"ans":2},
+{"q":"The word 'buy' contains the diphthong:","opts":["/eɪ/","/aɪ/","/ɔɪ/","/əʊ/"],"ans":1},
+{"q":"The word 'boy' contains the diphthong:","opts":["/aɪ/","/ɔɪ/","/ɪə/","/eə/"],"ans":1},
+{"q":"Which word contains the diphthong /eɪ/?","opts":["My","Day","Go","Now"],"ans":1},
+{"q":"The diphthong /ʊə/ is found in:","opts":["Pear","Pure","Pier","Power"],"ans":1},
+{"q":"A consonant is a sound produced with:","opts":["No obstruction to the airstream","Significant obstruction to the air coming from the lungs","Air passing only through the nose","Only the vocal folds"],"ans":1},
+{"q":"How many English consonant sounds are there?","opts":["12","20","24","26"],"ans":2},
+{"q":"Plosives are a sub-group of consonants. How many are they?","opts":["Six","Nine","Three","Two"],"ans":0},
+{"q":"Which of these is a voiceless bilabial plosive?","opts":["/b/","/p/","/t/","/k/"],"ans":1},
+{"q":"The sound /g/ as in 'guest' is described as a:","opts":["Voiceless velar plosive","Voiced velar plosive","Voiced alveolar plosive","Nasal"],"ans":1},
+{"q":"Fricatives are consonants where air passes through a narrow passage. How many are they?","opts":["Six","Nine","Three","Eight"],"ans":1},
+{"q":"The sound /f/ is a:","opts":["Labio-dental fricative","Dental fricative","Alveolar fricative","Glottal fricative"],"ans":0},
+{"q":"Which sound is a voiceless dental fricative?","opts":["/v/","/θ/","/ð/","/s/"],"ans":1},
+{"q":"The sound /h/ is a:","opts":["Bilabial","Glottal fricative","Nasal","Plosive"],"ans":1},
+{"q":"Affricates are a combination of a plosive and a fricative. How many are they?","opts":["Two","Three","Six","Nine"],"ans":0},
+{"q":"The sound /tʃ/ as in 'cheap' is a:","opts":["Voiced affricate","Voiceless palato-alveolar affricate","Nasal","Lateral"],"ans":1},
+{"q":"How many nasal consonants are there?","opts":["Two","Three","Six","Eight"],"ans":1},
+{"q":"Which of these is a velar nasal?","opts":["/m/","/n/","/ŋ/","/l/"],"ans":2},
+{"q":"The sound /l/ as in 'look' is categorized as:","opts":["A nasal","A voiced alveolar lateral","An approximant","An affricate"],"ans":1},
+{"q":"How many approximants (semi-vowels) are there?","opts":["Three","Two","Four","Six"],"ans":0},
+{"q":"The sound /j/ as in 'yes' is a:","opts":["Bilabial approximant","Voiced palatal approximant","Alveolar nasal","Velar plosive"],"ans":1},
+{"q":"The sound /w/ as in 'wet' is a:","opts":["Palatal approximant","Voiced bilabial approximant","Glottal fricative","Lateral"],"ans":1},
+{"q":"Silent segments are also referred to as:","opts":["Diphthongs","Elided letters","Plosives","Syllables"],"ans":1},
+{"q":"In the word 'marriage', which letter is silent?","opts":["m","a","i","r"],"ans":3},
+{"q":"Which word has a silent 'b'?","opts":["Baby","Debtor","Big","Bright"],"ans":1},
+{"q":"In the word 'knowledge', which letter is silent at the beginning?","opts":["n","o","k","w"],"ans":2},
+{"q":"Which word contains a silent 'l'?","opts":["Look","Psalm","List","Late"],"ans":1},
+{"q":"The word 'hymn' has a silent:","opts":["h","y","m","n"],"ans":3},
+{"q":"Which of these words has a silent 't'?","opts":["Ten","Soften","Tall","Test"],"ans":1},
+{"q":"In 'handkerchief', which letter is silent?","opts":["h","d","k","r"],"ans":1},
+{"q":"The word 'receipt' contains a silent:","opts":["r","e","p","t"],"ans":2},
+{"q":"The word 'write' has a silent:","opts":["r","i","t","w"],"ans":3},
+{"q":"A syllable must contain a:","opts":["Consonant","Vowel or vowel-like sound","Silent segment","Stress mark"],"ans":1},
+{"q":"The word 'pet' is a:","opts":["Mono-syllabic word","Bi-syllabic word","Multi-syllabic word","Consonant cluster"],"ans":0},
+{"q":"The structure of the word 'pet' is:","opts":["CV","VC","CVC","CCV"],"ans":2},
+{"q":"How many syllables are in the word 'university'?","opts":["Three","Four","Five","Six"],"ans":2},
+{"q":"Which of these is a consonant cluster?","opts":["/a/","/st/ in 'stay'","/i:/","/p/"],"ans":1},
+{"q":"The 'peak' or centre of a syllable is always the:","opts":["Consonant","Vowel","Silent segment","Suffix"],"ans":1},
+{"q":"Which word has 3 syllables?","opts":["Blade","Forgotten","Impossibility","Computerised"],"ans":1},
+{"q":"Which word contains a consonant cluster?","opts":["Bass","Straw","Reaped","Behave"],"ans":1},
+{"q":"Which word contains a voiced alveolar plosive?","opts":["Paper","Baby","Daddy","Cake"],"ans":2},
+{"q":"Which word contains a voiceless velar plosive?","opts":["Gap","Chemist","Dress","Bright"],"ans":1},
+{"q":"Identify the word with a voiceless labio-dental fricative:","opts":["Van","Phone","This","Zero"],"ans":1},
+{"q":"Identify the word with a voiced dental fricative:","opts":["Thick","Worthless","Father","Science"],"ans":2},
+{"q":"The sound /ʒ/ as in 'pleasure' is a:","opts":["Voiceless fricative","Voiced palato-alveolar fricative","Nasal","Affricate"],"ans":1},
+{"q":"The word 'sing' ends with which consonant sound?","opts":["/n/","/m/","/ŋ/","/g/"],"ans":2},
+{"q":"Which word has a silent 'h'?","opts":["Hat","Behind","Heir","House"],"ans":2},
+{"q":"In the word 'island', which segment is elided?","opts":["i","s","l","a"],"ans":1},
+{"q":"Which word has a silent 'g'?","opts":["Gold","Sign","Get","Great"],"ans":1},
+{"q":"The word 'subtle' has a silent:","opts":["s","u","b","t"],"ans":2},
+{"q":"The word 'castle' has a silent:","opts":["c","a","s","t"],"ans":3},
+{"q":"A word with five syllables is:","opts":["Consonantal","Computerised","Impossibility","Remembrance"],"ans":2},
+{"q":"Which syllable structure represents 'splash'?","opts":["CVC","CCVCC","CCCVC","CCCVCC"],"ans":2},
+{"q":"Which vowel is found in 'cup', 'love', and 'blood'?","opts":["/æ/","/ʌ/","/ɒ/","/ʊ/"],"ans":1},
+{"q":"Which word contains the long vowel /u:/?","opts":["Put","Foot","Food","Blood"],"ans":2},
+{"q":"The sound /dʒ/ is found in:","opts":["Cheap","Jeep","Sheep","Keep"],"ans":1},
+{"q":"Which of these is NOT a nasal?","opts":["/m/","/n/","/ŋ/","/l/"],"ans":3},
+{"q":"The sound /r/ is a:","opts":["Lateral","Voiced post-alveolar approximant","Nasal","Fricative"],"ans":1},
+{"q":"Which word contains a silent 'w'?","opts":["Wet","Wrong","Wait","Work"],"ans":1},
+{"q":"The structure of the word 'acts' is:","opts":["VCC","VCCC","CVCC","CVCCC"],"ans":1},
+{"q":"The structure of the word 'texts' is:","opts":["CVCCC","CVCCCC","CCVCC","VCCCC"],"ans":1},
+{"q":"Which of these contains a diphthong?","opts":["See","Say","Sit","Set"],"ans":1},
+{"q":"The sound /eə/ is in:","opts":["Pier","Pair","Poor","Pour"],"ans":1},
+{"q":"The sound /ɪə/ is in:","opts":["Care","Fear","Pure","Door"],"ans":1},
+{"q":"Which sound is a voiceless alveolar fricative?","opts":["/z/","/s/","/f/","/h/"],"ans":1},
+{"q":"Which sound is a voiced bilabial plosive?","opts":["/b/","/p/","/m/","/w/"],"ans":0},
+{"q":"The word 'pneumonia' has a silent:","opts":["n","p","m","a"],"ans":1},
+{"q":"Stress is defined as:","opts":["Speaking very fast","Speaking with greater force or effort on a specific syllable","Whispering","Using a foreign accent"],"ans":1},
+{"q":"In bi-syllabic words, stress is usually on:","opts":["The initial or final syllable","Only the initial syllable","Only the final syllable","The middle syllable"],"ans":0},
+{"q":"Which of these bi-syllabic words is correctly stressed on the INITIAL syllable?","opts":["aLONE","iDEA","MASter","reLATE"],"ans":2},
+{"q":"Which of these bi-syllabic words is correctly stressed on the FINAL syllable?","opts":["TAble","PRAyer","DOctor","beLONG"],"ans":3},
+{"q":"In three-syllable words, which stress pattern is NOT mentioned?","opts":["Initial Syllable","Medial Syllable","Final Syllable","Pre-initial Syllable"],"ans":3},
+{"q":"Which word is stressed on the INITIAL syllable?","opts":["abSORber","YESterday","deLIver","underSTAND"],"ans":1},
+{"q":"Which word is stressed on the MEDIAL syllable?","opts":["BACHelor","umBRElla","REcognize","repreSENT"],"ans":1},
+{"q":"Which word is stressed on the FINAL syllable?","opts":["TElephone","CHaracter","disapPOINT","HORizon"],"ans":2},
+{"q":"For words of four syllables or more, how many syllables are usually stressed?","opts":["Two","Three","All of them","Only one"],"ans":3},
+{"q":"Which of these is stressed on the fourth syllable (Final)?","opts":["CAPitalize","CATERpillar","HElicopter","superIMPOSE"],"ans":3},
+{"q":"Words ending in the suffix '-ion' usually have stress on:","opts":["The suffix itself","The syllable immediately before the suffix","The first syllable","The last syllable"],"ans":1},
+{"q":"Which word follows the '-ion' stress rule?","opts":["reLAtion","EduCAtion","recogNItion","All of the above"],"ans":3},
+{"q":"Words ending in '-ic' or '-ical' have stress on:","opts":["The first syllable","The syllable before the suffix","The suffix","The last syllable"],"ans":1},
+{"q":"Which word follows the '-ic' stress rule?","opts":["draMAtic","ecoNOmic","maTHEmatic","All of the above"],"ans":3},
+{"q":"Words ending in '-ity' have stress on:","opts":["The first syllable","The syllable before '-ity'","The second syllable after '-ity'","The very last syllable"],"ans":1},
+{"q":"Which word follows the '-ity' stress rule?","opts":["aBILity","elecTRICity","moRALity","All of the above"],"ans":3},
+{"q":"The suffix '-ate' in a word with three or more syllables usually places stress on:","opts":["The last syllable","The syllable before '-ate'","The third syllable from the end","The first syllable always"],"ans":2},
+{"q":"Which word follows the '-ate' stress rule?","opts":["COMplicate","EDUcate","ELAburate","Both A and B"],"ans":3},
+{"q":"Contrastive stress is used to:","opts":["Make the word sound longer","Reflect the class of the word (e.g., Noun vs. Verb)","Hide the meaning","Confuse the listener"],"ans":1},
+{"q":"When 'EXPORT' is used as a NOUN, where is the stress?","opts":["EXport","exPORT","Both","Neither"],"ans":0},
+{"q":"When 'EXPORT' is used as a VERB, where is the stress?","opts":["EXport","exPORT","Both","Neither"],"ans":1},
+{"q":"Which word pair shows a Noun vs. Verb stress contrast?","opts":["REbel (N) vs. reBEL (V)","PREsent (N) vs. preSENT (V)","OBject (N) vs. obJECT (V)","All of the above"],"ans":3},
+{"q":"According to the text, American English tends to ______ certain words which are NOT contrasted in British English.","opts":["Simplify","Contrast","Ignore","Misspell"],"ans":1},
+{"q":"In British English, 'ADVICE' is a Noun and 'ADVISE' is a Verb, but they are:","opts":["Contrasted by stress","Not contrasted by stress","Spelled the same","Both nouns"],"ans":1},
+{"q":"Which word is COMMONLY MISSTRESSED in Nigerian English?","opts":["YESterday","MADAM","umBRElla","MASter"],"ans":1},
+{"q":"In Standard English, 'MADAM' should be stressed as:","opts":["maDAM","MADam","madAM","ma dam"],"ans":1},
+{"q":"In Nigerian English, 'SUCCESS' is often wrongly stressed. What is the correct stress?","opts":["SUCcess","sucCESS","success","SUCCess"],"ans":1},
+{"q":"What is the correct stress for the word 'POLICE'?","opts":["POlice","poLICE","polICE","POLice"],"ans":1},
+{"q":"What is the correct stress for the word 'ESTATE'?","opts":["EState","esTATE","estATE","ESTate"],"ans":1},
+{"q":"Nigerian English often wrongly stresses 'MENU' on the second syllable. Where should it be stressed?","opts":["meNU","MEnu","Menu","mEnu"],"ans":1},
+{"q":"The word 'CONTEMPLATE' should be stressed as:","opts":["conTEMplate","CONtemplate","contemPLATE","contemplATE"],"ans":1},
+{"q":"Which of these is a 'Word Always Stressed' (Lexical word)?","opts":["is","the","HOUSE","of"],"ans":2},
+{"q":"Which of these is a 'Word Sometimes Stressed' (Function word)?","opts":["JOHN","WILL","STORY","HILL"],"ans":1},
+{"q":"In the sentence 'JOHN will tell a STORY', which word is NOT typically stressed?","opts":["JOHN","will","tell","STORY"],"ans":1},
+{"q":"'ON' is normally not stressed, EXCEPT when:","opts":["It is at the end of a sentence","It is in isolation or in a list","It is used as a noun","It is spelled in capitals"],"ans":1},
+{"q":"The suffix '-ism' ______ the stress of the original word.","opts":["Changes","Does not change","Removes","Doubles"],"ans":1},
+{"q":"If 'TERror' is stressed on the first syllable, 'TERrorism' is stressed on:","opts":["The second syllable","The first syllable","The third syllable","The last syllable"],"ans":1},
+{"q":"'TRIbal' vs. 'TRIbalism' follows which rule?","opts":["-ity rule","-ism rule","-ion rule","-ate rule"],"ans":1},
+{"q":"Nigerian English wrongly stresses 'CHallenge' (Noun) on the second syllable. What is correct?","opts":["chalLENGE","CHAllenge","challenge","ChaLLenge"],"ans":1},
+{"q":"Nigerian English wrongly stresses 'CONgratulate'. What is the correct medial stress?","opts":["CONgratulate","conGRAtulate","congratULate","congratuLATE"],"ans":1},
+{"q":"What is the correct stress for 'INTensity'?","opts":["INtensity","inTENsity","intenSITY","intensiTY"],"ans":1},
+{"q":"What is the correct stress for 'ADministrative'?","opts":["ADministrative","adMINistrative","adminisTRAtive","administratIVE"],"ans":1},
+{"q":"What is the correct stress for 'CONTribute'?","opts":["CONtribute","conTRIbute","contriBUTE","contribUTE"],"ans":1},
+{"q":"The word 'ALready' is stressed on:","opts":["The first syllable","The second syllable","The last syllable","No syllable"],"ans":1},
+{"q":"'MAINtenance' is correctly stressed on:","opts":["The first syllable","The second syllable","The third syllable","The final syllable"],"ans":0},
+{"q":"Which suffix is associated with stress on the syllable BEFORE it?","opts":["-ism","-ity","-ate","-ment"],"ans":1},
+{"q":"The word 'REcognize' is stressed on:","opts":["The first syllable","The second syllable","The third syllable","The last syllable"],"ans":0},
+{"q":"The word 'comPOnent' is stressed on:","opts":["The first syllable","The second syllable","The third syllable","The final syllable"],"ans":1},
+{"q":"The word 'ascerTAIN' is stressed on:","opts":["The first syllable","The second syllable","The third syllable","The initial syllable"],"ans":2},
+{"q":"'HElicopter' is stressed on:","opts":["The first syllable","The second syllable","The third syllable","The fourth syllable"],"ans":0},
+{"q":"Stress in mono-syllabic words is deferred because:","opts":["They have no stress","Experience shows it is most difficult for students to understand","They are always stressed","They are never stressed"],"ans":1},
+{"q":"Which mono-syllabic word is normally NOT stressed in a sentence?","opts":["STREET","BAG","THE","RUN"],"ans":2},
+{"q":"In the list 'AT, BY, OF, IN, THAT, FOR, ON', these words are:","opts":["Always stressed","Never stressed","Stressed because they are in a list","Lexical words"],"ans":2},
+{"q":"'He sat ON the table' (for emphasis) is an example of:","opts":["Correcting a mistake","Normal stress","Stress for emphasis","Contrastive stress"],"ans":2},
+{"q":"'-ic' words like 'chaOTic' have stress on:","opts":["The first syllable","The syllable before -ic","The -ic itself","The second syllable from the end"],"ans":1},
+{"q":"'reMARKable' has stress on which syllable?","opts":["First","Second","Third","Fourth"],"ans":1},
+{"q":"'impossiBILity' has stress on which syllable?","opts":["First","Second","Third","Fourth"],"ans":3},
+{"q":"Nigerian English often wrongly stresses 'HArass'. What is the correct stress?","opts":["haRASS","HArass","harASS","Harass"],"ans":1},
+{"q":"'SALary' is correctly stressed on:","opts":["The first syllable","The second syllable","The third syllable","The last syllable"],"ans":0},
+{"q":"'VALentine' is correctly stressed on:","opts":["The first syllable","The second syllable","The third syllable","The final syllable"],"ans":0},
+{"q":"'PEtrol' is correctly stressed on:","opts":["The first syllable","The second syllable","The last syllable","Both"],"ans":0},
+{"q":"'PERfume' (Noun) is correctly stressed on:","opts":["The first syllable","The second syllable","Both","Neither"],"ans":0},
+{"q":"'COMbat' (Noun) is correctly stressed on:","opts":["The first syllable","The second syllable","The last syllable","None"],"ans":0},
+{"q":"'CAtegory' is correctly stressed on:","opts":["The first syllable","The second syllable","The third syllable","The fourth syllable"],"ans":0},
+{"q":"'VEgetable' is correctly stressed on:","opts":["The first syllable","The second syllable","The third syllable","The fourth syllable"],"ans":0},
+{"q":"'inFORmative' is correctly stressed on:","opts":["The first syllable","The second syllable","The third syllable","The fourth syllable"],"ans":1},
+{"q":"'laBORatory' is correctly stressed on:","opts":["The first syllable","The second syllable","The third syllable","The fourth syllable"],"ans":1},
+{"q":"'OPponent' is correctly stressed on:","opts":["The first syllable","The second syllable","The third syllable","The fourth syllable"],"ans":1},
+{"q":"'CIRcumstance' is correctly stressed on:","opts":["The first syllable","The second syllable","The third syllable","The fourth syllable"],"ans":0},
+{"q":"'CALendar' is correctly stressed on:","opts":["The first syllable","The second syllable","The third syllable","The fourth syllable"],"ans":0},
+{"q":"'AMateur' is correctly stressed on:","opts":["The first syllable","The second syllable","The third syllable","The fourth syllable"],"ans":0},
+{"q":"'casSETTE' is correctly stressed on:","opts":["The first syllable","The second syllable","The third syllable","The fourth syllable"],"ans":1},
+{"q":"'DIFficulty' is correctly stressed on:","opts":["The first syllable","The second syllable","The third syllable","The fourth syllable"],"ans":0},
+{"q":"'FACulty' is correctly stressed on:","opts":["The first syllable","The second syllable","The third syllable","The fourth syllable"],"ans":0},
+{"q":"'PROgramme' is correctly stressed on:","opts":["The first syllable","The second syllable","Both","Neither"],"ans":0},
+{"q":"'HUSBAND' is correctly stressed on:","opts":["The first syllable","The second syllable","Both","Neither"],"ans":0},
+{"q":"'beHAVIOUR' vs. 'beHAVIOURism' follows the:","opts":["-ity rule","-ism rule","-ate rule","-ic rule"],"ans":1},
+{"q":"'rePUBlic' vs. 'rePUBlican' shows that stress:","opts":["Changes","Stays the same on the root","Disappears","Moves to the end"],"ans":1},
+{"q":"'ecoNOmics' has stress on which syllable?","opts":["First","Second","Third","Last"],"ans":2},
+{"q":"'PURchase' should be stressed on:","opts":["The first syllable","The second syllable","Both","Neither"],"ans":0},
+{"q":"Reading is described as a 'catalyst' to:","opts":["Physical growth","Successful educational processes","Cooking","Sleeping"],"ans":1},
+{"q":"According to Dechant (1971), if the 'first button of a man's coat is wrongly buttoned':","opts":["He should buy a new coat","All the rest are certain to be crooked","He is a successful reader","He has no literacy"],"ans":1},
+{"q":"Literacy involves two elements that are 'different sides of the same coin'. They are:","opts":["Hearing and Speaking","Reading and Writing","Thinking and Dreaming","Scanning and Skimming"],"ans":1},
+{"q":"Which process is described as more 'vital and essential' in literacy?","opts":["Writing","Reading","Speaking","Listening"],"ans":1},
+{"q":"Reading is defined as both a ______ and ______ process.","opts":["Physical and Chemical","Perceptual and Cognitive","Biological and Social","Simple and Fast"],"ans":1},
+{"q":"The 'visual element' of reading involves:","opts":["The brain interpreting meaning","Graphic symbols (letters, words, etc.)","Past experiences","Cultural background"],"ans":1},
+{"q":"The 'non-visual element' of reading involves:","opts":["Light rays","The retina","The reader's knowledge, experience, and motivation","The size of the font"],"ans":2},
+{"q":"Effective reading is NOT a 'bottom top' affair. This means:","opts":["It is only about extracting meaning from text","It involves the reader imposing meaning on the text from their experiences","It is purely about recognizing letters","It starts from the feet"],"ans":1},
+{"q":"The three components of reading are:","opts":["Hearing, Speaking, Writing","Decoding, Speed, and Comprehension","Scanning, Skimming, Study","Literal, Creative, Critical"],"ans":1},
+{"q":"Decoding simply means:","opts":["Reading very fast","Identifying the code to which a given text belongs","Judging the author","Predicting the future"],"ans":1},
+{"q":"There are how many speeds of reading mentioned?","opts":["Two","Three","Four","Five"],"ans":2},
+{"q":"A student looking for the definition of 'morpheme' in a dictionary should use:","opts":["Skimming","Scanning","Normal Reading","Study Reading"],"ans":1},
+{"q":"A student browsing the table of contents of two books to decide which to borrow is using:","opts":["Scanning","Skimming","Normal Reading","Study Reading"],"ans":1},
+{"q":"The average person reads how many words per minute at 'Normal Reading Speed'?","opts":["100 wpm","250 wpm","500 wpm","1000 wpm"],"ans":1},
+{"q":"Which reading habit is described as 'injurious' and slows down speed?","opts":["Eye movement","Vocalising or sub-vocalising","Turning pages","Using a bookmark"],"ans":1},
+{"q":"'Regression' in reading means:","opts":["Moving faster","Reverting to what has been read before","Predicting the ending","Using a dictionary"],"ans":1},
+{"q":"Study Reading involves:","opts":["The fastest speed possible","A mix of skills including scanning, skimming, and normal reading","Only reading the first page","Ignoring the title"],"ans":1},
+{"q":"Comprehension is the ______ level of reading.","opts":["First","Second","Third","Final"],"ans":3},
+{"q":"There are how many levels of reading comprehension?","opts":["Two","Three","Four","Five"],"ans":2},
+{"q":"The most basic level of comprehension is:","opts":["Interpretive","Critical","Literal","Creative"],"ans":2},
+{"q":"Literal comprehension involves:","opts":["Judging the author's bias","Getting the primary or direct literal meaning","Reading between the lines","Applying information to new situations"],"ans":1},
+{"q":"Interpretive comprehension involves:","opts":["Only knowing the names of characters","Making generalisations and drawing inferences","Checking for spelling errors","Identifying font types"],"ans":1},
+{"q":"A student evaluating whether a newspaper article is factual or non-factual is reading at the:","opts":["Literal level","Critical level","Creative level","Interpretive level"],"ans":1},
+{"q":"Creative comprehension involves:","opts":["Reading as fast as possible","Connecting reading with writing to develop new plans/ideas","Only answering 'Who, what, where' questions","Finding a word in a dictionary"],"ans":1},
+{"q":"The PLAN cognitive strategy stands for:","opts":["Play, Learn, Act, Now","Predict, Locate, Add, Note","Primary, Literal, Active, Notable","Plan, Listen, Ask, Notice"],"ans":1},
+{"q":"The 'P' in PLAN (Predict) involves:","opts":["Looking at titles, subheadings, and graphics before reading","Writing the final essay","Checking the price of the book","Returning the book to the library"],"ans":0},
+{"q":"The 'L' in PLAN (Locate) involves:","opts":["Finding a place to sit","Marking aspects of the text that are interesting or difficult","Going to the library","Using a map"],"ans":1},
+{"q":"The 'A' in PLAN (Add) involves:","opts":["Adding more pages to the book","Intensively connecting new information with previous background","Doing math problems","Buying a second copy"],"ans":1},
+{"q":"The 'N' in PLAN (Note) involves:","opts":["Writing a formal note to the teacher","Representing what has been learnt in a diagram or note form","Listening to music","Nothing"],"ans":1},
+{"q":"The Inferring Strategy is described as:","opts":["A passive process","A very active process of reconciling sources of information","Finding the author's address","Counting the words in a sentence"],"ans":1},
+{"q":"If a student stops midway through a chapter to ask 'Do I understand what I just read?', they are using:","opts":["Monitoring-clarifying","Activating","Searching-Selecting","Skimming"],"ans":0},
+{"q":"The Questioning Strategy (Q-A) helps the student:","opts":["Annoy the author","Fill in the gaps regarding what an author provides vs. does not provide","Avoid reading the text","Get a higher grade without studying"],"ans":1},
+{"q":"The Searching-Selecting Strategy is an essential skill for:","opts":["Only kindergarten students","Workplace and academic success","Only athletes","No one"],"ans":1},
+{"q":"Visualising-Organising involves using:","opts":["Only text","Graphic organisers like concept maps or flowcharts","Only the imagination with no notes","Blindfolds"],"ans":1},
+{"q":"Which of these is NOT a graphic organiser mentioned?","opts":["Concept map","Venn diagram","Microscope","Flowchart"],"ans":2},
+{"q":"According to the text, 'Reading aloud is a sound reading strategy':","opts":["Only for babies","When shared or in communal reading","Always, for every situation","Never"],"ans":1},
+{"q":"'Scanning' is used when:","opts":["You want a bird's eye view of the book","You need to find a specific phone number in a directory","You are reading for pleasure","You are studying for a PhD exam"],"ans":1},
+{"q":"'Skimming' is used when:","opts":["You want to collect some info to decide if a book is useful","You need to find a date","You are reading a legal contract","You are looking at a map"],"ans":0},
+{"q":"Literal comprehension answers questions like:","opts":["Why did the author lie?","Who, what, where, and when?","How can I use this to build a car?","Is the author a good person?"],"ans":1},
+{"q":"Interpretive comprehension is often referred to as:","opts":["Reading the lines","Reading between the lines","Reading under the lines","Not reading at all"],"ans":1},
+{"q":"'Reading is a perceptual and a cognitive process'. Perceptual refers to:","opts":["Symbols and marks","The brain's interpretation","The reader's age","The book's price"],"ans":0},
+{"q":"'Reading is a perceptual and a cognitive process'. Cognitive refers to:","opts":["The light rays","The process in which the brain interprets meaning","The font style","The ink used"],"ans":1},
+{"q":"A student at the 'frustration level' of reading:","opts":["Understands everything","Merely barks at print and cannot comprehend the text","Is an expert reader","Reads very fast"],"ans":1},
+{"q":"A student at the 'independent level' of reading:","opts":["Needs a teacher's help for every word","Can comprehend the text independently without assistance","Is angry at the book","Cannot read at all"],"ans":1},
+{"q":"Reading efficiency involves:","opts":["Only decoding","Only speed","A combination of decoding, speed, and comprehension","Only looking at pictures"],"ans":2},
+{"q":"Skimming is:","opts":["Faster than scanning","Not as fast as scanning","The same as scanning","Slowest reading speed"],"ans":1},
+{"q":"Normal reading speed for an average person is:","opts":["100 wpm","250 wpm","500 wpm","700 wpm"],"ans":1},
+{"q":"Which speed is described as 'snappy and brisk'?","opts":["Study Reading","Skimming","Normal Reading","Reading aloud"],"ans":1},
+{"q":"'Sub-vocalising' is:","opts":["Reading as loud as possible","An internal 'vocalising' that is as injurious as external vocalising","A sign of a great reader","Recommended for high speed"],"ans":1},
+{"q":"'Regression' can be caused by:","opts":["High concentration","Lack of concentration or when information escapes memory","Reading too fast","Being too smart"],"ans":1},
+{"q":"Study reading demands a ______ of skills.","opts":["Single type","Mix","Lack","Narrow set"],"ans":1},
+{"q":"Interpretive comprehension involves:","opts":["Finding the author's name","Identifying purpose, reasoning from facts, and making comparisons","Only literal facts","Skipping chapters"],"ans":1},
+{"q":"Literal comprehension is also called:","opts":["Advanced level","Basic or elementary level","Creative level","Critical level"],"ans":1},
+{"q":"Which comprehension level is a 'step ahead of critical comprehension'?","opts":["Literal","Interpretive","Creative","Decoding"],"ans":2},
+{"q":"Activating strategy involves:","opts":["Turning on a computer","Using previous background and current experiences","Only reading the introduction","Closing the book"],"ans":1},
+{"q":"The Monitoring strategy uses:","opts":["Self-questioning devices","Loud music","Only the teacher's questions","No questions"],"ans":0},
+{"q":"Q-A (Questioning the Author) involves:","opts":["Sending an email to the author","Identifying what the author does NOT provide in the gaps","Criticising the author's family","Writing a biography of the author"],"ans":1},
+{"q":"Graphic organisers are described as:","opts":["Linguistic representations","Non-linguistic representations (visual/pictorial)","Only for artists","Useless for memory"],"ans":1},
+{"q":"Venn diagrams are suitable for:","opts":["Concepts that have no relationship","Comparing and contrasting concepts","Only math problems","Listing names"],"ans":1},
+{"q":"A 'Chain of events' organiser is best for:","opts":["Descriptions","Chronological order or processes","Definitions","Synonyms"],"ans":1},
+{"q":"Reading is described as 'unescapable' for:","opts":["Only those in primary school","Successful educational processes","Only those who want to be writers","Only athletes"],"ans":1},
+{"q":"Literacy's two elements are ______ and ______.","opts":["Speaking and Listening","Reading and Writing","Thinking and Acting","Studying and Relaxing"],"ans":1},
+{"q":"In reading, the 'Visual Element' is:","opts":["The font only","The written text (graphics, pictures, etc.)","The reader's glasses","The lighting in the room"],"ans":1},
+{"q":"'The page literally becomes blank' when:","opts":["The lights go out","The reader focuses too much on the visual element while ignoring the non-visual","The reader is an expert","The book is old"],"ans":1},
+{"q":"Reading efficiency means:","opts":["Reading the whole book in 1 minute","Balancing decoding, speed, and comprehension","Memorising every word","Only reading what is necessary for an exam"],"ans":1},
+{"q":"Which reading level is higher than interpretive?","opts":["Literal","Critical","Decoding","Scanning"],"ans":1},
+{"q":"Searching-Selecting involves:","opts":["Finding a text and browsing through it for specific answers","Only reading the first page","Buying every book in the library","Asking the librarian to read for you"],"ans":0},
+{"q":"Cognitive strategies are described as 'essential tools' like:","opts":["A hammer","A stethoscope or kidney dish for a nurse","A car","A computer only"],"ans":1},
+{"q":"Inferring is 'information that is activated during reading but...':","opts":["Not actually stated in the text","Always written in bold","Only found in the title","Wrong"],"ans":0},
+{"q":"Visualising-Organising helps the student to:","opts":["See pictures in their sleep","Store what they have comprehended for later use","Forget the text","Only read fiction"],"ans":1},
+{"q":"The dictionary is regarded as the:","opts":["Second authority on language","First authority on many aspects of language use","Only for spelling","A book of stories"],"ans":1},
+{"q":"Lexicographers are experts who:","opts":["Write novels","Compile dictionaries","Study rocks","Teach physical education"],"ans":1},
+{"q":"A modern desk dictionary provides several types of information. Which is NOT one of them?","opts":["Phonology/Pronunciation","Orthography/Spelling","Future predictions of the reader's life","Etymology"],"ans":2},
+{"q":"'Orthography' refers to:","opts":["Pronunciation","Proper spelling","History of words","Grammar rules"],"ans":1},
+{"q":"British and American English often have different spellings. Which is the British spelling?","opts":["Color","Colour","Tire","Catalog"],"ans":1},
+{"q":"Which of these is the American spelling?","opts":["Programme","Program","Centre","Defence"],"ans":1},
+{"q":"Phonology in a dictionary tells the user:","opts":["How much a word costs","How a word is supposed to be pronounced","The word's origin","Only the number of letters"],"ans":1},
+{"q":"'Etymology' refers to:","opts":["The word's current meaning","The history and origin of a word","The word's spelling","The word's synonyms"],"ans":1},
+{"q":"'Collocation' is:","opts":["How words combine to produce natural-sounding speech/writing","The history of a word","A type of dictionary","A silent letter"],"ans":0},
+{"q":"A dictionary that is written in one language is:","opts":["Bilingual","Monolingual","Specialized","Electronic"],"ans":1},
+{"q":"A dictionary that provides single-word translation equivalents between two languages is:","opts":["Monolingual","Bilingual","Specialized","Electronic"],"ans":1},
+{"q":"A 'Specialized Dictionary' might focus on:","opts":["Only common words","A specific subject like Law, Medicine, or Economics","Every word in English","Only translations"],"ans":1},
+{"q":"Which is a demerit/shortcoming of the dictionary?","opts":["It is too heavy","Suggestiveness (none of the suggested meanings might fit the specific context)","It has too many words","It is too expensive"],"ans":1},
+{"q":"'Circularly' in a dictionary means:","opts":["The dictionary is shaped like a circle","Defining an item in terms of other items the learner may not know","The dictionary is easy to use","Using the word itself to define the word"],"ans":1},
+{"q":"'Obsolescence' in a dictionary refers to:","opts":["New words being added","Words becoming 'obsolete' as soon as they are published","Correct spelling","High price"],"ans":1},
+{"q":"Morphology is the branch of grammar concerned with:","opts":["Sentence structure","The study of morphemes and how they form words","Pronunciation","Punctuation"],"ans":1},
+{"q":"A 'morpheme' is the:","opts":["Largest unit of grammar","Smallest meaningful unit in grammar","Only found in nouns","A silent segment"],"ans":1},
+{"q":"'Free Morphemes' are those that:","opts":["Cannot stand alone","Can function as words on their own","Are only prefixes","Are only suffixes"],"ans":1},
+{"q":"'Bound Morphemes' are those that:","opts":["Can stand alone as words","Cannot function as words alone; they must be attached to a base","Are always nouns","Are never used in English"],"ans":1},
+{"q":"Bound morphemes are also called:","opts":["Bases","Roots","Affixes","Free forms"],"ans":2},
+{"q":"Affixation can be divided into two types:","opts":["Plosives and Nasals","Prefixation and Suffixation","Scanning and Skimming","Free and Bound"],"ans":1},
+{"q":"A 'Prefix' is attached to:","opts":["The end of a word","The initial part of a word","The middle of a word","Nowhere"],"ans":1},
+{"q":"A 'Suffix' is attached to:","opts":["The beginning of a word","The end of a word","The middle of a word","The initial part"],"ans":1},
+{"q":"'Negative Prefixes' like un-, non-, and in- mean:","opts":["'Again'","'Not'","'Before'","'Very'"],"ans":1},
+{"q":"'Reversive Prefixes' like un- (in untie) or dis- (in disconnect) mean:","opts":["'Not'","'Reverse action' or deprivation","'Small'","'After'"],"ans":1},
+{"q":"'Pejorative Prefixes' like mis- and mal- indicate:","opts":["Something done correctly","Something done wrongly or badly","Location","Time"],"ans":1},
+{"q":"'Prefixes of Degree or Size' include:","opts":["un-","super-, sub-, hyper-","dis-","re-"],"ans":1},
+{"q":"'Locative Prefixes' like sub- (in subway) and inter- (in international) indicate:","opts":["Time","Location and transitions","Number","Badness"],"ans":1},
+{"q":"'Prefixes of Time and Order' like pre- and fore- mean:","opts":["'After'","'Before'","'Again'","'Not'"],"ans":1},
+{"q":"'Number Prefixes' include:","opts":["uni-, bi-, tri-","super-, sub-","mis-, mal-","anti-, pro-"],"ans":0},
+{"q":"'Conversion Prefixes' like be- (in belabour) and en- (in enslave):","opts":["Change the word's number","Automatically change a word from one class to another","Make the word negative","Mean 'not'"],"ans":1},
+{"q":"A 'Noun-Noun Suffix' like -er (in gangster) or -ship (in friendship):","opts":["Changes a noun into a verb","Changes a noun into another noun","Changes a noun into an adjective","Removes the noun"],"ans":1},
+{"q":"'Verb-Noun Suffixes' like -er (in driver) or -ment (in amazement):","opts":["Form nouns from verbs","Form verbs from nouns","Form adjectives","Form adverbs"],"ans":0},
+{"q":"'Adjective-Noun Suffixes' like -ness (in happiness) or -ity (in sanity):","opts":["Form verbs","Form nouns from adjectives","Form adverbs","Form plosives"],"ans":1},
+{"q":"'Verb Suffixes' like -ify (in simplify) and -ize (in popularize):","opts":["Form nouns","Form verbs","Form adjectives","Form pronouns"],"ans":1},
+{"q":"'Adverb Suffixes' include:","opts":["-ly (in happily) and -wards (in backwards)","-ness","-er","-tion"],"ans":0},
+{"q":"'Compounds' are words:","opts":["With only one morpheme","Consisting of two or more bases or roots","With no meaning","Only used in science"],"ans":1},
+{"q":"An example of a 'Subject + Verb Compound' is:","opts":["Sunrise (The sun rises)","Haircut","Greenhouse","Blackboard"],"ans":0},
+{"q":"An example of a 'Verb + Object Compound' is:","opts":["Earthquake","Sightseeing (x sees sights)","Sunset","Rainfall"],"ans":1},
+{"q":"'Conversion' as a word-formation process means:","opts":["Adding a prefix","Changing a word's class without adding an affix","Adding a suffix","Changing the spelling"],"ans":1},
+{"q":"An example of 'Verb to Noun Conversion' is:","opts":["To walk (V) -> a walk (N)","To drive (V) -> a car (N)","Happy (Adj) -> Happiness (N)","Fast (Adj) -> Faster (Adj)"],"ans":0},
+{"q":"'Reduplication' involves:","opts":["Adding a suffix","Compounds that imitate sounds or suggest movement (e.g., tick-tock)","Changing a verb to a noun","Using a dictionary"],"ans":1},
+{"q":"'Clipping' is the process where:","opts":["A word is made longer","Syllables are subtracted from a word (e.g., phone from telephone)","Two words are joined","An acronym is formed"],"ans":1},
+{"q":"An example of 'Clipping' is:","opts":["Smog","Flu (from influenza)","UNESCO","Blackboard"],"ans":1},
+{"q":"'Blends' are words where:","opts":["One word is shortened","Parts of two words are chopped off and joined (e.g., smog = smoke + fog)","An acronym is used","A prefix is added"],"ans":1},
+{"q":"An example of a 'Blend' is:","opts":["Motel (motor + hotel)","UN","Bus","Teacher"],"ans":0},
+{"q":"'Acronyms' are words formed from:","opts":["The last letters of words","The initial letters of a name or title","Two words joined","Silent segments"],"ans":1},
+{"q":"Acronyms like 'UNESCO' or 'RADAR' are:","opts":["Pronounced as sequences of letters","Pronounced as words","Never used","Always silent"],"ans":1},
+{"q":"Acronyms like 'C.O.D.' or 'U.N.' are:","opts":["Pronounced as words","Pronounced as sequences of letters","Blends","Clippings"],"ans":1},
+{"q":"In accounting for morphemes, which form has identical plural and singular?","opts":["Sheep","Cat","House","Boy"],"ans":0},
+{"q":"A 'Lexical Entry' in a dictionary is usually:","opts":["Printed in small italics","Printed in bold type","Written in pencil","At the end of the book"],"ans":1},
+{"q":"'Guide words' at the top of a dictionary page:","opts":["Tell you the page number","Give the first and last words on that page","Define the word 'guide'","Are only for the teacher"],"ans":1},
+{"q":"Inflectional morphemes:","opts":["Change the word's class (e.g., Noun to Verb)","Do not change the basic word class (e.g., boy to boys)","Are only prefixes","Are only used in American English"],"ans":1},
+{"q":"Derivational morphemes:","opts":["Are only for pluralizing","Form new words, often changing the word class (e.g., kind to kindness)","Never change the meaning","Are always silent"],"ans":1},
+{"q":"The root of the word 'nationalization' is:","opts":["National","Nation","ize","ation"],"ans":1},
+{"q":"In 'unhappiness', the prefix is:","opts":["un-","happy","-ness","unhap"],"ans":0},
+{"q":"In 'unhappiness', the suffix is:","opts":["un-","happy","-ness","piness"],"ans":2},
+{"q":"'FIFA' is an:","opts":["Acronym pronounced as a word","Acronym pronounced as letters","Blend","Clipping"],"ans":0},
+{"q":"'NNPC' is an:","opts":["Acronym pronounced as a word","Acronym pronounced as a sequence of letters","Blend","Clipping"],"ans":1},
+{"q":"'Brunch' (breakfast + lunch) is a:","opts":["Clipping","Blend","Acronym","Compound"],"ans":1},
+{"q":"'Photo' (from photograph) is a:","opts":["Clipping","Blend","Acronym","Compound"],"ans":0},
+{"q":"'Higgledy-piggledy' is an example of:","opts":["Affixation","Reduplication","Conversion","Acronym"],"ans":1},
+{"q":"'To bottle' (as in 'to bottle the wine') is an example of:","opts":["Prefixation","Conversion (Noun to Verb)","Suffixation","Reduplication"],"ans":1},
+{"q":"'Gossip' (someone who gossips) is an example of:","opts":["Verb to Noun Conversion","Noun to Verb Conversion","Adjective to Noun","Prefixation"],"ans":0},
+{"q":"The word 'televise' is stressed on:","opts":["The first syllable","The second syllable","The third syllable","The last syllable"],"ans":0},
+{"q":"The word 'CHallenge' as a Verb in Nigerian English is often:","opts":["Correctly stressed on the first syllable","Wrongly stressed on the second syllable","Stressed on the third syllable","Not stressed at all"],"ans":1},
+{"q":"A 'Thesaurus' is a type of dictionary that mainly provides:","opts":["Spellings","Synonyms and antonyms","Etymologies","Pronunciations"],"ans":1},
+{"q":"'Pejorative' means:","opts":["Positive","Negative or disparaging","Scientific","Related to time"],"ans":1},
+{"q":"The prefix anti- in 'anti-government' is a:","opts":["Locative prefix","Prefix of Attitude","Prefix of Time","Number prefix"],"ans":1},
+{"q":"The suffix -ette in 'kitchenette' indicates:","opts":["Status","Diminutiveness (small size)","Occupation","Gender"],"ans":1},
+{"q":"The basis of syntax is that words come in different:","opts":["Sizes","Classes or parts of speech","Colors","Volumes"],"ans":1},
+{"q":"Lexical words are also called:","opts":["Function words","Content words","Empty words","Silent words"],"ans":1},
+{"q":"Lexical words include:","opts":["Nouns, verbs, adjectives, and adverbs","Articles and prepositions","Pronouns and coordinators","Auxiliaries only"],"ans":0},
+{"q":"Function words are those that:","opts":["Carry the main meaning","Show how words relate to one another","Are always stressed","Are an open class"],"ans":1},
+{"q":"Lexical words constitute an 'open class', meaning:","opts":["They are always free","Their number could be added to regularly","They are a closed system","They never change"],"ans":1},
+{"q":"Function words constitute a 'closed system', meaning:","opts":["New members are difficult to add","Anyone can add to them","They have no meaning","They are only used in writing"],"ans":0},
+{"q":"Nouns referring to physical entities like 'tables, bottles, doors' are:","opts":["Abstract Nouns","Concrete Nouns","Proper Nouns","Verbs"],"ans":1},
+{"q":"Nouns referring to abstractions like 'hope, success, time' are:","opts":["Concrete Nouns","Abstract Nouns","Proper Nouns","Adjectives"],"ans":1},
+{"q":"'Count Nouns' are those that:","opts":["Cannot be counted","Refer to entities which can be counted and have plural forms","Are always singular","Never use articles"],"ans":1},
+{"q":"'Non-count Nouns' (Mass Nouns) are those that:","opts":["Have plural forms","Do not vary in number and usually cannot occur with 'a' or 'an'","Are only used for people","Are always proper nouns"],"ans":1},
+{"q":"Which of these is a Non-count noun?","opts":["House","Milk","Table","Book"],"ans":1},
+{"q":"'Proper Nouns' are those that:","opts":["Identify a particular person or place","Refer to any common object","Are never capitalized","Are always plural"],"ans":0},
+{"q":"Collective nouns refer to:","opts":["Only one person","A group of individuals, animals, or items","Abstract ideas","Verbs"],"ans":1},
+{"q":"Verbs are words that:","opts":["Describe a noun","Typically refer to actions or states","Are only found at the end of a sentence","Never change form"],"ans":1},
+{"q":"'Phrasal Verbs' are:","opts":["Simple verbs like go","Multi-word units consisting of a verb + adverbial particle","Only used in phrases","Nouns"],"ans":1},
+{"q":"Adjectives are words that:","opts":["Refer to actions","Modify nouns","Replace nouns","Link sentences"],"ans":1},
+{"q":"When an adjective occurs BEFORE a noun, its position is:","opts":["Predicative","Attributive","Postpositive","Nominal"],"ans":1},
+{"q":"When an adjective occurs AFTER a copula verb (e.g., 'The man is rich'), its position is:","opts":["Attributive","Predicative","Pre-modifier","Initial"],"ans":1},
+{"q":"Adverbs typically answer questions like:","opts":["Who and What","Where, when, and how","Which and Whose","How many"],"ans":1},
+{"q":"Prepositions are words that:","opts":["Replace nouns","Introduce prepositional phrases and show relationships","Are always lexical words","Always come at the end"],"ans":1},
+{"q":"Primary Auxiliaries are:","opts":["Will, can, shall","BE, HAVE, and DO","Must, might, could","Very, slowly, fast"],"ans":1},
+{"q":"The auxiliary 'BE' is used to form:","opts":["The perfective aspect","The progressive aspect and passive voice","Negative statements only","Questions only"],"ans":1},
+{"q":"The auxiliary 'HAVE' is used to form:","opts":["The progressive aspect","The perfective aspect","The passive voice","Negative statements"],"ans":1},
+{"q":"The auxiliary 'DO' is used in:","opts":["Passive voice","Negative statements and questions (DO-support)","Progressive aspect","Perfective aspect"],"ans":1},
+{"q":"Modal Auxiliaries express:","opts":["Action","Modality like obligation, permission, or prediction","Time only","Possession"],"ans":1},
+{"q":"The structure of a 'Nominal Group' is often represented as:","opts":["V-O-A","m-h-q (modifier - head - qualifier)","S-P-C","Prep + NP"],"ans":1},
+{"q":"In the nominal group 'the beautiful girls', the 'Head' (h) is:","opts":["the","beautiful","girls","the beautiful"],"ans":2},
+{"q":"In 'the beautiful girls', 'the' and 'beautiful' are:","opts":["Qualifiers (q)","Modifiers (m)","Heads (h)","Verbs"],"ans":1},
+{"q":"In the nominal group 'the man in the room', 'in the room' is the:","opts":["Modifier (m)","Head (h)","Qualifier (q)","Verb"],"ans":2},
+{"q":"A 'Verbal Group' consists of:","opts":["Only nouns","A lexical verb and optional auxiliary verbs","Only adverbs","A head and a qualifier"],"ans":1},
+{"q":"In the verbal group 'has been eating', the lexical verb (Head) is:","opts":["has","been","eating","has been"],"ans":2},
+{"q":"A 'Finite Verb' is one that:","opts":["Shows tense, number, and person","Does not show tense","Is always an -ing form","Is always a 'to-' infinitive"],"ans":0},
+{"q":"A 'Non-finite Verb' includes:","opts":["Tensed verbs","Infinitives and participles (e.g., to eat, eating)","Only verbs in the past tense","Only primary auxiliaries"],"ans":1},
+{"q":"An 'Intransitive Verb' is one that:","opts":["Requires a direct object","Does not require an object (e.g., Birds fly)","Requires two objects","Is always passive"],"ans":1},
+{"q":"A 'Transitive Verb' requires:","opts":["No object","At least one object","Only an adverb","Only a preposition"],"ans":1},
+{"q":"A 'Ditransitive Verb' requires:","opts":["One object","Two objects (Indirect and Direct)","No objects","An adjective"],"ans":1},
+{"q":"In 'My dad bought Ade a bus', 'Ade' is the:","opts":["Direct Object","Indirect Object","Subject","Predicator"],"ans":1},
+{"q":"'Stative Verbs' typically refer to:","opts":["Actions","States of being, emotions, or perceptions","Sudden movements","Physical exercises"],"ans":1},
+{"q":"'Dynamic Verbs' refer to:","opts":["Permanent states","Actions and events","Only feelings","Only thoughts"],"ans":1},
+{"q":"An 'Adjectival Group' has ______ as its head.","opts":["A noun","An adjective","An adverb","A verb"],"ans":1},
+{"q":"In the adjectival group 'very relevant', the head is:","opts":["very","relevant","both","neither"],"ans":1},
+{"q":"An 'Adverbial Group' has ______ as its head.","opts":["A noun","An adverb","A preposition","An adjective"],"ans":1},
+{"q":"In 'very slowly', the head is:","opts":["very","slowly","both","neither"],"ans":1},
+{"q":"A 'Prepositional Group' consists of:","opts":["A preposition and its completive","Only a preposition","A verb and a noun","An adjective and an adverb"],"ans":0},
+{"q":"In 'in the room', 'in' is the:","opts":["Completive","Prepend","Head","Qualifier"],"ans":1},
+{"q":"In 'in the room', 'the room' is the:","opts":["Prepend","Completive","Head","Modifier"],"ans":1},
+{"q":"Pronouns are used to:","opts":["Modify nouns","Fill the position of a noun or a whole phrase","Describe verbs","Connect sentences"],"ans":1},
+{"q":"'Personal Pronouns' like I, we, you, he vary according to:","opts":["Number, person, gender, and case","Size and weight","Spelling only","Tone"],"ans":0},
+{"q":"'Possessive Pronouns' like mine, yours, hers indicate:","opts":["Action","Ownership or possession","Location","Time"],"ans":1},
+{"q":"'Reflexive Pronouns' end with:","opts":["-ing","-self or -selves","-tion","-ity"],"ans":1},
+{"q":"'Relative Pronouns' like who, which, that:","opts":["Ask questions","Link a clause to a noun phrase","Show possession","Are only used in American English"],"ans":1},
+{"q":"'Interrogative Pronouns' are used to:","opts":["Make statements","Ask questions (e.g., Who is that?)","Show possession","Describe adjectives"],"ans":1},
+{"q":"'Determiners' are words that:","opts":["Replace nouns","Precede nouns and help classify the meaning of the nouns","Describe adverbs","Are always lexical"],"ans":1},
+{"q":"Articles (a, an, the) are a sub-class of:","opts":["Adverbs","Determiners","Verbs","Prepositions"],"ans":1},
+{"q":"The 'Definite Article' is:","opts":["A/An","The","Some","Many"],"ans":1},
+{"q":"The 'Indefinite Articles' are:","opts":["The","A and An","This and That","All"],"ans":1},
+{"q":"'Demonstrative Determiners' include:","opts":["My, your","This, that, these, those","A, the","One, two"],"ans":1},
+{"q":"'Quantitative Determiners' specify:","opts":["Color","How many or how much of a noun there is","Ownership","Location"],"ans":1},
+{"q":"The word 'syntax' refers to:","opts":["Spelling","The organization of grammatical elements (word order)","Pronunciation","Dictionary compilation"],"ans":1},
+{"q":"Lexical words are a/an ______ class.","opts":["Closed","Open","Empty","Small"],"ans":1},
+{"q":"Function words are a/an ______ class.","opts":["Open","Closed","Large","Meaningful"],"ans":1},
+{"q":"In the sentence 'He is a good lawyer', 'a good' are ______ of the head 'lawyer'.","opts":["Qualifiers","Modifiers","Completives","Prepends"],"ans":1},
+{"q":"Which of these is a 'Modal Auxiliary'?","opts":["DO","SHOULD","HAVE","BE"],"ans":1},
+{"q":"Which of these is a 'Primary Auxiliary'?","opts":["MUST","BE","CAN","MIGHT"],"ans":1},
+{"q":"In 'She sang quite melodiously', the italicized part is a/an:","opts":["Nominal Group","Adverbial Group","Verbal Group","Prepositional Group"],"ans":1},
+{"q":"In 'The lady is afraid of the snake', the head of the adjectival group is:","opts":["is","afraid","snake","of"],"ans":1},
+{"q":"A 'Simple Group' consists of:","opts":["Only one word","More than one word","A noun and a verb","An article and a noun"],"ans":0},
+{"q":"A 'Complex Group' consists of:","opts":["Only one word","More than one word","Only a head","No words"],"ans":1},
+{"q":"In the group 'the two beautiful university girls', how many modifiers are there before the head 'girls'?","opts":["One","Two","Three","Four"],"ans":3},
+{"q":"In 'students who are brilliant', 'who are brilliant' is a:","opts":["Pre-modifier","Head","Post-modifier/Qualifier","Verb"],"ans":2},
+{"q":"'The book on the table' - the head is:","opts":["The","book","on","table"],"ans":1},
+{"q":"'Intensive verbs' like BE are followed by:","opts":["Direct objects","Subject Complements","Indirect objects","Nothing"],"ans":1},
+{"q":"In 'The teacher was a nice man', 'a nice man' is a:","opts":["Direct Object","Subject Complement","Adverbial","Prepositional Group"],"ans":1},
+{"q":"'Complex Transitive Verbs' take:","opts":["No object","An object and an object complement","Two indirect objects","Only a preposition"],"ans":1},
+{"q":"In 'They considered her foolish', 'foolish' is a/an:","opts":["Subject","Object Complement","Direct Object","Adverb"],"ans":1},
+{"q":"'Dynamic verbs' can be used in the ______ aspect.","opts":["Only simple","Progressive","Only past","Neither"],"ans":1},
+{"q":"'Stative verbs' are ______ used in the progressive aspect in Standard English.","opts":["Always","Seldom or never","Only","Frequently"],"ans":1},
+{"q":"An 'Adverbial' (as a clause element) can be realized by:","opts":["An adverbial group","A prepositional group","A noun phrase","All of the above"],"ans":3},
+{"q":"In 'He arrived at the bank', the italicized part is a/an:","opts":["Adverbial group","Prepositional group functioning as an adverbial","Nominal group","Verbal group"],"ans":1},
+{"q":"The term 'Group' is often used as a synonym for:","opts":["Word","Phrase","Clause","Sentence"],"ans":1}
+];
+
+// ===========================
+// STATE
+// ===========================
+let settings = { count: 20, time: 30, topic: 'all' };
+let quiz = { questions: [], current: 0, correct: 0, wrong: 0, skipped: 0, answered: false };
+let timer = { interval: null, remaining: 0 };
+
+// ===========================
+// SETUP
+// ===========================
+document.querySelectorAll('#countGrid .opt-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#countGrid .opt-btn').forEach(x => x.classList.remove('selected'));
+    b.classList.add('selected');
+    settings.count = parseInt(b.dataset.val);
+  });
+});
+document.querySelectorAll('#timeGrid .opt-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#timeGrid .opt-btn').forEach(x => x.classList.remove('selected'));
+    b.classList.add('selected');
+    settings.time = parseInt(b.dataset.val);
+  });
+});
+document.querySelectorAll('#topicGrid .topic-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#topicGrid .topic-btn').forEach(x => x.classList.remove('selected'));
+    b.classList.add('selected');
+    settings.topic = b.dataset.val;
+  });
+});
+
+function getFilteredBank() {
+  if (settings.topic === 'all') return [...BANK];
+  const [s, e] = settings.topic.split('-').map(Number);
+  return BANK.slice(s - 1, e);
+}
+
+function startQuiz() {
+  let pool = getFilteredBank();
+  pool = pool.sort(() => Math.random() - 0.5);
+  const count = Math.min(settings.count, pool.length);
+  quiz.questions = pool.slice(0, count);
+  quiz.current = 0; quiz.correct = 0; quiz.wrong = 0; quiz.skipped = 0; quiz.answered = false;
+  showScreen('quizScreen');
+  renderQuestion();
+}
+
+// ===========================
+// QUIZ
+// ===========================
+function renderQuestion() {
+  const q = quiz.questions[quiz.current];
+  const total = quiz.questions.length;
+  quiz.answered = false;
+
+  document.getElementById('qCounter').textContent = `QUESTION ${quiz.current + 1} / ${total}`;
+  document.getElementById('progressFill').style.width = `${(quiz.current / total) * 100}%`;
+  document.getElementById('qNum').textContent = `Q${quiz.current + 1}`;
+  document.getElementById('qText').textContent = q.q;
+
+  const letters = ['A', 'B', 'C', 'D'];
+  const choicesEl = document.getElementById('choices');
+  choicesEl.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.innerHTML = `<span class="letter">${letters[i]}</span><span>${opt}</span>`;
+    btn.addEventListener('click', () => selectAnswer(i));
+    choicesEl.appendChild(btn);
+  });
+
+  document.getElementById('feedbackBar').className = 'feedback-bar';
+  document.getElementById('feedbackBar').textContent = '';
+  document.getElementById('nextBtn').disabled = true;
+  document.getElementById('skipBtn').disabled = false;
+
+  startTimer();
+}
+
+function selectAnswer(idx) {
+  if (quiz.answered) return;
+  quiz.answered = true;
+  stopTimer();
+
+  const q = quiz.questions[quiz.current];
+  const buttons = document.querySelectorAll('.choice-btn');
+  buttons.forEach(b => b.disabled = true);
+
+  const fb = document.getElementById('feedbackBar');
+  if (idx === q.ans) {
+    quiz.correct++;
+    buttons[idx].classList.add('correct');
+    fb.className = 'feedback-bar correct-fb show';
+    fb.textContent = '✅ Correct!';
+  } else {
+    quiz.wrong++;
+    buttons[idx].classList.add('wrong');
+    buttons[q.ans].classList.add('correct');
+    fb.className = 'feedback-bar wrong-fb show';
+    fb.textContent = `❌ Wrong. The correct answer is: ${q.opts[q.ans]}`;
+  }
+
+  document.getElementById('nextBtn').disabled = false;
+  document.getElementById('skipBtn').disabled = true;
+}
+
+function skipQuestion() {
+  if (quiz.answered) return;
+  quiz.skipped++;
+  stopTimer();
+  quiz.answered = true;
+  document.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
+  const q = quiz.questions[quiz.current];
+  document.querySelectorAll('.choice-btn')[q.ans].classList.add('correct');
+  const fb = document.getElementById('feedbackBar');
+  fb.className = 'feedback-bar wrong-fb show';
+  fb.textContent = `⏭ Skipped. Correct answer: ${q.opts[q.ans]}`;
+  document.getElementById('nextBtn').disabled = false;
+  document.getElementById('skipBtn').disabled = true;
+}
+
+function nextQuestion() {
+  quiz.current++;
+  if (quiz.current >= quiz.questions.length) {
+    showResults();
+  } else {
+    renderQuestion();
+  }
+}
+
+// ===========================
+// TIMER
+// ===========================
+function startTimer() {
+  stopTimer();
+  if (!settings.time) { document.getElementById('timerBox').textContent = '∞'; return; }
+  timer.remaining = settings.time;
+  updateTimerDisplay();
+  timer.interval = setInterval(() => {
+    timer.remaining--;
+    updateTimerDisplay();
+    if (timer.remaining <= 0) { stopTimer(); skipQuestion(); }
+  }, 1000);
+}
+function stopTimer() { clearInterval(timer.interval); }
+function updateTimerDisplay() {
+  const el = document.getElementById('timerBox');
+  el.textContent = timer.remaining + 's';
+  el.className = timer.remaining <= 5 ? 'timer-box warn' : 'timer-box';
+}
+
+// ===========================
+// RESULTS
+// ===========================
+function showResults() {
+  stopTimer();
+  showScreen('resultScreen');
+  const total = quiz.questions.length;
+  const pct = Math.round((quiz.correct / total) * 100);
+
+  document.getElementById('rCorrect').textContent = quiz.correct;
+  document.getElementById('rWrong').textContent = quiz.wrong;
+  document.getElementById('rSkip').textContent = quiz.skipped;
+  document.getElementById('scoreNum').textContent = pct + '%';
+
+  const { grade, sub } = getGrade(pct);
+  document.getElementById('gradeText').textContent = grade;
+  document.getElementById('gradeSub').textContent = sub;
+
+  // Animate ring
+  const circumference = 326.7;
+  const offset = circumference - (pct / 100) * circumference;
+  setTimeout(() => {
+    document.getElementById('ringFill').style.strokeDashoffset = offset;
+  }, 100);
+
+  // Color ring
+  const ring = document.getElementById('ringFill');
+  ring.style.stroke = pct >= 70 ? 'var(--accent)' : pct >= 50 ? 'var(--gold)' : 'var(--warn)';
+
+  // WhatsApp text
+  const topicLabel = settings.topic === 'all' ? 'All Topics' : getTopicLabel(settings.topic);
+  const waMsg = `📚 *GST 111 – Use of English Quiz*\n\n` +
+    `Topic: ${topicLabel}\n` +
+    `Questions: ${total}\n` +
+    `✅ Correct: ${quiz.correct}\n` +
+    `❌ Wrong: ${quiz.wrong}\n` +
+    `⏭ Skipped: ${quiz.skipped}\n` +
+    `🏆 Score: *${pct}%* — ${grade}\n\n` +
+    `Can you beat my score? 💪`;
+  document.getElementById('waText').textContent = waMsg;
+}
+
+function getGrade(pct) {
+  if (pct >= 90) return { grade: '🏆 Distinction!', sub: 'Outstanding performance. Excellent work!' };
+  if (pct >= 70) return { grade: '🥇 Credit Pass', sub: 'Great job! You know your material well.' };
+  if (pct >= 50) return { grade: '🥈 Pass', sub: 'Decent effort. Keep studying!' };
+  if (pct >= 30) return { grade: '⚠️ Below Average', sub: 'Keep practicing. You can do better!' };
+  return { grade: '❌ Fail', sub: 'Don\'t give up. Review the material and try again.' };
+}
+
+function getTopicLabel(val) {
+  const map = {
+    '0-60': 'Course Intro', '61-120': 'Listening Skills', '121-200': 'Phonology',
+    '201-280': 'Stress & Intonation', '281-350': 'Reading Skills',
+    '351-420': 'Vocab & Morphology', '421-500': 'Syntax & Grammar'
+  };
+  return map[val] || val;
+}
+
+function copyWA() {
+  const txt = document.getElementById('waText').textContent;
+  navigator.clipboard.writeText(txt).then(() => {
+    const btn = document.querySelector('.copy-btn');
+    btn.textContent = '✅ Copied! Paste into WhatsApp';
+    setTimeout(() => { btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy & Share on WhatsApp'; }, 2500);
+  });
+}
+
+function retryQuiz() { startQuiz(); }
+function newQuiz() { showScreen('setupScreen'); }
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+</script>
+</body>
+</html>
